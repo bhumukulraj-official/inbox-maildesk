@@ -14,7 +14,7 @@
   "request": {
     "title": "MailDesk - Rules Inbox for Founders",
     "description": "A founder inbox mixes client mail with newsletters, and nobody can see who owns a reply. The original business claims are supplied assumptions, not independently validated market statistics.",
-    "buildConcept": "Keyword rules label a seeded inbox, saved replies fill the composer, and the operator creates tasks. No mailbox send.",
+    "buildConcept": "literal rules label a seeded 40-message inbox; the operator edits a saved reply, marks it handled locally and works an owned task queue with due reminders, CSV export and audit. No Gmail connection and no send.",
     "intendedBuyer": "SaaS Founders, Agencies",
     "clientAccount": null,
     "category": "webDevelopment",
@@ -27,10 +27,11 @@
       "flexible": false
     },
     "requirements": [
-      "F1: Open a seeded inbox of 40 messages for one business.",
-      "F2: Apply operator-written rules (sender, subject, or keyword) that set a label.",
-      "F3: Insert a saved reply into the composer. The operator edits it. The preview marks it handled locally and does not send mail.",
-      "F4: Turn a selected email into a task with an owner and a due date."
+      "F1: One seeded 40-message inbox with stable message IDs and safe text rendering.",
+      "F2: Ordered literal sender/subject/keyword rules, approved labels and matched-rule recording.",
+      "F3: Saved-reply insertion, operator editing and persisted handled-locally state without sending mail.",
+      "F4: Task creation from a selected email with approved owner and due date.",
+      "F5: Owner work queue with unassigned/in-progress/done states, in-app due reminders, permission checks, CSV export and a message → rule → saved reply → operator edit audit record."
     ],
     "timeline": null
   },
