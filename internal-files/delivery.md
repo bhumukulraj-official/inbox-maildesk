@@ -8,12 +8,14 @@ Current description: proposed MailDesk pilot for SaaS Founders, Agencies
 | Gate | Evidence | Client approval | Status |
 |---|---|---|---|
 | M1 — scope feasibility | F1 inputs, sample data, access/permissions and provider sandbox success | Owner approves bounded scope and baseline fixtures | pending |
-| M2 — reviewable pilot | Demonstrate F1–F4 and failure handling on staging | Owner reviews artifacts and requests in-scope corrections | pending |
-| M3 — handover | Acceptance tests, repository/export, deployment instructions and restore evidence | Named signatory records final acceptance | pending |
+| M2 — reviewable pilot | Demonstrate F1–F5 and failure handling on staging | Owner reviews artifacts and requests in-scope corrections | pending |
+| M3 — handover | Acceptance tests, repository/export, deployment instructions, audit-chain/export and restore evidence | Named signatory records final acceptance | pending |
 
 ## Go / no-go
-- The preview does not connect to Gmail and does not send mail.
-- Rules match literal sender, subject, or keywords. Email text is data, not instructions.
+- The preview does not connect to Gmail and does not send mail; handled-locally is not represented as sent.
+- Rules match literal sender/subject/keywords; email text is data, not instructions.
+- Only the operator assigns/reassigns; task owners update only their own tasks; worker cannot close tasks.
+- Historical matched-rule/audit records are not rewritten by later rule changes; re-labeling is explicit.
 
 ## Fill in after completion
 - Repository URL:

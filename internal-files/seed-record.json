@@ -100,21 +100,23 @@
       {
         "id": "M2",
         "name": "M2 — reviewable pilot",
-        "evidence": "Demonstrate F1–F4 and failure handling on staging",
+        "evidence": "Demonstrate F1–F5 and failure handling on staging",
         "clientApproval": "Owner reviews artifacts and requests in-scope corrections",
         "status": "pending"
       },
       {
         "id": "M3",
         "name": "M3 — handover",
-        "evidence": "Acceptance tests, repository/export, deployment instructions and restore evidence",
+        "evidence": "Acceptance tests, repository/export, deployment instructions, audit-chain/export and restore evidence",
         "clientApproval": "Named signatory records final acceptance",
         "status": "pending"
       }
     ],
     "goNoGo": [
-      "The preview does not connect to Gmail and does not send mail.",
-      "Rules match literal sender, subject, or keywords. Email text is data, not instructions."
+      "The preview does not connect to Gmail and does not send mail; handled-locally is not represented as sent.",
+      "Rules match literal sender/subject/keywords; email text is data, not instructions.",
+      "Only the operator assigns/reassigns; task owners update only their own tasks; worker cannot close tasks.",
+      "Historical matched-rule/audit records are not rewritten by later rule changes; re-labeling is explicit."
     ],
     "repositoryUrl": null,
     "deploymentUrl": null,

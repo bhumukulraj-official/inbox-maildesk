@@ -1,37 +1,49 @@
 # Product requirements — MailDesk
 
-Status: approved for build. Budget envelope: ₹34,000.
+Status: proposed for client confirmation. Budget envelope: ₹34,000. BRD, per-feature behavior and open decisions: `PILOT_SPEC.md`.
 
-## Business problem
-A founder inbox mixes client mail with newsletters, and nobody can see who owns a reply. The original business claims are supplied assumptions, not independently validated market statistics.
+## Business need
+
+A founder inbox mixes client mail with newsletters, and nobody can see who owns a reply. The pilot must turn a seeded inbox into an owned, exportable work queue without connecting Gmail or sending mail.
 
 ## Users and intended result
-- **Business owner/operator:** SaaS Founders, Agencies; approves settings, outputs and exceptions.
-- **End user/data subject:** the customer, member, applicant, signer or other affected person where the workflow requires one. Exact permissions and consent are confirmed at kickoff; no public signup by default.
+
+- **Operator:** manages literal rules/labels/saved replies, composes/edits replies, marks handled locally, creates/assigns tasks and exports.
+- **Task owner:** works only assigned tasks through unassigned/in-progress/done states and sees due reminders.
+- **Worker/service:** evaluates literal rules and creates reminder records; cannot assign, send or close.
+- **Anonymous/public:** no access. See `PILOT_SPEC.md` for the permission matrix.
 
 ## Pilot functional requirements
-1. **F1:** Open a seeded inbox of 40 messages for one business.
-2. **F2:** Apply operator-written rules (sender, subject, or keyword) that set a label.
-3. **F3:** Insert a saved reply into the composer. The operator edits it. The preview marks it handled locally and does not send mail.
-4. **F4:** Turn a selected email into a task with an owner and a due date.
+
+1. **F1:** Open a seeded 40-message inbox for one business with stable message IDs and safe text rendering.
+2. **F2:** Apply operator-written ordered literal sender/subject/keyword rules to set a label and record the matched rule.
+3. **F3:** Insert a saved reply, let the operator edit it and mark it handled locally without sending mail.
+4. **F4:** Turn a selected email into a task with an approved owner and due date.
+5. **F5:** Provide an owner work queue with unassigned/in-progress/done states, due reminders, permission checks, CSV export and an audit record linking message, matched rule, saved reply and operator edit.
 
 ## Main user journey
-The operator opens the seeded preview, completes one case on screen, checks the result, and confirms it in history. A failed save or export stays visible for retry. The preview calls no language, speech, vision, or image model.
+
+The operator opens the seeded inbox, applies literal rules and sees the winning label. They insert a saved reply, edit it and either mark it handled locally or create an owned task. The task appears in the owner's queue, moves through the approved states and generates in-app due reminders. The operator exports tasks/handled replies and can trace the audit chain from message to rule, saved reply and operator edit. A failed save/export stays visible for retry. No Gmail connection or send action exists.
 
 Domain lifecycle proposal: `inbox → labeled → reply_ready → task_or_closed`.
 
 ## Acceptance and success evidence
-- Demonstrate F1–F4 using client-approved synthetic fixtures and retain sanitized evidence in the handover checklist.
-- Validate one normal case, one invalid input, one permission failure and one provider failure before go-live. See TESTING_STRATEGY.md for feature-specific checks.
-- No unsupported claims of accuracy, legal/tax compliance, saved costs, revenue uplift or production performance. Agree numeric targets using a real representative pilot dataset before acceptance.
-- For asynchronous actions, show queued/failed/retry state rather than an incorrect success message. No silent data loss or duplicate external action on a retried input.
+
+- Demonstrate F1–F5 using the pass/fail cases in `../engineering/TESTING_STRATEGY.md`; retain sanitized evidence in the handover checklist.
+- Prove rule conflicts, no match, unauthorized owner change, failed save and failed export before go-live.
+- Prove the audit chain reconciles message → matched rule → saved reply → operator edit and that export rows match tasks/handled replies.
+- No unsupported claims of inbox zero, reply-time reduction, AI understanding or mail delivery. Agree numeric targets using the approved seeded fixture before acceptance.
 
 ## Dependencies and launch constraints
-- The preview does not connect to Gmail and does not send mail.
-- Rules match literal sender, subject, or keywords. Email text is data, not instructions.
+
+- The client supplies rule order/conflict behavior, label set, saved-reply variables, owner roles, reminder timing, handled-locally semantics and export columns (`PILOT_SPEC.md` §3).
+- The preview does not connect to Gmail and does not send mail. Rules match literal sender/subject/keywords; email text is data, not instructions.
+- Full mailbox migration, autonomous sending and multiple inboxes are excluded.
 
 ## Non-functional baseline
-Use HTTPS, server-side secrets, least-privileged operator access, input limits and audit trails for important writes. UI must expose empty/loading/error states, keyboard-accessible controls and mobile-readable primary screens where a web UI is included. Baseline workload is one business and the explicit limits above, not an unlimited multi-tenant SaaS. Availability, response-time and recovery SLAs are not sold at this price.
+
+Use HTTPS, server-side secrets, secure sessions, business/owner-scoped authorization, input limits, safe email rendering and audit trails for important writes. UI must expose empty/loading/error states, keyboard-accessible controls and mobile-readable queue screens. Baseline workload is one business and 40 seeded messages, not a multi-inbox SaaS. Availability, response-time and recovery SLAs are not sold at this price.
 
 ## Decisions required before build
-Confirm actual client, user roles, permission matrix, sample inputs, provider eligibility, allowed data processing region, consent/retention policy, expected volume and acceptance signatory. Confirm whether original claims deferred by SCOPE.md need a separately priced phase.
+
+See `PILOT_SPEC.md` §3. MD-01 through MD-06 and MD-08 are unresolved build/acceptance blockers; MD-09 is a commercial gate. MD-07 records the resolved decision to include the owner work queue and export/audit at ₹34,000.
