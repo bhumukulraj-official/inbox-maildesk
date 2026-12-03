@@ -1,6 +1,6 @@
 # Product requirements — MailDesk
 
-Status: approved for build. Budget envelope: ₹28,000.
+Status: approved for build. Budget envelope: ₹34,000.
 
 ## Business problem
 A founder inbox mixes client mail with newsletters, and nobody can see who owns a reply. The original business claims are supplied assumptions, not independently validated market statistics.

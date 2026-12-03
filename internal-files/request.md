@@ -23,8 +23,8 @@ Keyword rules label a seeded inbox, saved replies fill the composer, and the ope
 - **F4:** Turn a selected email into a task with an owner and a due date.
 
 ## Budget the request would carry
-- Proposed: ₹28,000
-- Same amount in paise for `POST /requests`: 2800000
+- Proposed: ₹34,000
+- Same amount in paise for `POST /requests`: 3400000
 - Currency: INR
 - Flexible: no, until a client negotiates
 - Deadline: not set
